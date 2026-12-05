@@ -23,10 +23,11 @@ for cle in range(debut, fin + pas , pas):
         for i in range(len(liste_nm)):
             if x <= liste_nm[i] <= y:
                 nm_demandes.append(liste_nm[i])
-                int_demandes.append(liste_nm)
+                int_demandes.append(liste_int[i])
 
 if len(nm_demandes) == 0 :
     print("Aucune données dans la plage de valeurs demandées")
     sys.exit(1)
 
-plt.plot(nm_demandes[i], int_demandes[i])
+plt.plot(nm_demandes, int_demandes)
+plt.show()
