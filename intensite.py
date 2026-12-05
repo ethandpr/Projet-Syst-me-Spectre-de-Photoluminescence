@@ -4,7 +4,7 @@ import os, re, sys
 
 longueurs_onde = [] #colonne 1
 intensites = [] #colonne 2
-donnees = False #initialisation pour rentrer dans la boucle
+#donnees = False #initialisation pour rentrer dans la boucle
 
 fichier = open(sys.argv[1])
 

@@ -1,4 +1,4 @@
-import os, re, sys, matplotlib
+import os, re, sys, matplotlib.pyplot as plt
 from intensite import dictionnaire, pas
 
 
@@ -9,8 +9,8 @@ if x >= y :
     print("erreur la borne min doit être inférieur à la borne max")
     sys.exit(1)
 
-debut = (x//pas)*pas
-fin = (y//pas)*pas
+debut = int((x//pas)*pas)
+fin = int((y//pas)*pas)
 
 nm_demandes = []
 int_demandes = []
@@ -18,7 +18,7 @@ int_demandes = []
 for cle in range(debut, fin + pas , pas):
     if cle in dictionnaire:
         liste_nm = dictionnaire[cle]["nm"]
-        liste_int = dictionnaire[cle]["intensités"]
+        liste_int = dictionnaire[cle]["intensité"]
 
         for i in range(len(liste_nm)):
             if x <= liste_nm[i] <= y:
@@ -27,4 +27,6 @@ for cle in range(debut, fin + pas , pas):
 
 if len(nm_demandes) == 0 :
     print("Aucune données dans la plage de valeurs demandées")
+    sys.exit(1)
 
+plt.plot(nm_demandes[i], int_demandes[i])
