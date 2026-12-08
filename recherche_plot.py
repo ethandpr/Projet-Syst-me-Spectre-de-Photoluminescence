@@ -31,5 +31,6 @@ if len(nm_demandes) == 0 :
 
 plt.plot(nm_demandes, int_demandes)
 plt.ylabel("Intensité")
+plt.xlabel("Longueur d'onde")
 plt.title("Spectre de photoluminescence")
 plt.show()
