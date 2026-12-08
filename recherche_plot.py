@@ -3,7 +3,7 @@ from intensite import dictionnaire, pas
 
 
 x = float(input("Veuillez entrer une longueur d'onde minimal"))
-y = float(input("Veuillez entrer une longueur d'onde minimal"))
+y = float(input("Veuillez entrer une longueur d'onde maximal"))
 
 if x >= y :
     print("erreur la borne min doit être inférieur à la borne max")
@@ -30,4 +30,6 @@ if len(nm_demandes) == 0 :
     sys.exit(1)
 
 plt.plot(nm_demandes, int_demandes)
+plt.ylabel("Intensité")
+plt.title("Spectre de photoluminescence")
 plt.show()

@@ -8,18 +8,8 @@ intensites = [] #colonne 2
 
 fichier = open(sys.argv[1])
 
-# for ligne in fichier :
-#     if ">>>>>Begin Spectral Data<<<<<" in ligne :
-#         donnees = True
-#     elif ">>>>>End Spectral Data<<<<<" in ligne :
-#         donnees = False
-#     elif donnees :
-#         colonnes = ligne.split()
-#         longueurs_onde.append(float(colonnes[0]))
-#         intensites.append(float(colonnes[1]))
-
 for ligne in fichier :
-    ligne = ligne.strip()
+    ligne = ligne.strip() #supprime les espaces/tab en début et fin de ligne
     if ligne.startswith(("#","@","&","$","%")):
         continue
     colonnes = ligne.split()
@@ -28,7 +18,11 @@ for ligne in fichier :
 
 ########################### Création du dictionnaire ###########################################
 
-pas = int(sys.argv[2])
+#pas = int(sys.argv[2])
+if len(sys.argv) > 2:
+    pas = int(sys.argv[2])
+else:
+    pas = 10
 min_f = (min(longueurs_onde)//pas)*pas
 max_f = min_f + pas
 
