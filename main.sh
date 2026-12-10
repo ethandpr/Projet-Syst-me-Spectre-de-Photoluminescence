@@ -10,4 +10,4 @@ if [ $# -eq 2 ]; then
     fi
 fi
 
-python3 recherche_plot.py $@
+python3 intensite.py $@

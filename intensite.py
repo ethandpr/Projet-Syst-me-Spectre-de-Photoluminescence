@@ -1,10 +1,11 @@
 import os, re, sys
+import matplotlib.pyplot as plt
+from recherche_plot import zoom
 
 ########################### Extraction des données ##############################################
 
 longueurs_onde = [] #colonne 1
 intensites = [] #colonne 2
-#donnees = False #initialisation pour rentrer dans la boucle
 
 fichier = open(sys.argv[1])
 
@@ -13,12 +14,20 @@ for ligne in fichier :
     if ligne.startswith(("#","@","&","$","%")):
         continue
     colonnes = ligne.split()
+    if len(colonnes) < 2 :
+        continue
+    try:
+        nm = float(colonnes[0])
+        inten = float(colonnes[1])
+    except ValueError:
+            print(f"Ligne ignorée (non numérique) : {ligne}")
+            continue
+    
     longueurs_onde.append(float(colonnes[0]))
     intensites.append(float(colonnes[1]))
 
 ########################### Création du dictionnaire ###########################################
 
-#pas = int(sys.argv[2])
 if len(sys.argv) > 2:
     pas = int(sys.argv[2])
 else:
@@ -40,7 +49,6 @@ while min_f <= max(longueurs_onde) :
     min_f = max_f
     max_f = min_f + pas
 
-#print(dictionnaire)
 ########################################### Affichage des données #########################################################
 
 for min_f in dictionnaire :
@@ -51,7 +59,24 @@ for min_f in dictionnaire :
         v_max = max(valeurs)
         v_moy = sum(valeurs)/len(valeurs)
 
-        print('la fenetre : ', min_f , "contient ", v_num, 'intensités' ,'la valeur minimum est', v_min , 'la valeur maximum est', v_max, "l'intensite moyenne est ", v_moy)
+        print('la fenetre : ', min_f , "contient ", v_num, 'intensités. ' ,'La valeur minimum est', v_min, 'La valeur maximum est', v_max, "L'intensite moyenne est ", v_moy)
 
     else :
         print('Aucune intensité enregistré dans cette fenetre')
+
+########################### Tracé du spectre complet ###########################################
+
+fig, ax = plt.subplots(figsize=(10, 6))
+plt.subplots_adjust(bottom=0.25)
+
+ax.plot(longueurs_onde, intensites)
+ax.set_xlabel("Longueur d'onde (nm)")
+ax.set_ylabel("Intensité")
+ax.set_title("Intensité en fonction de la longueur d'onde")
+ax.grid(True)
+
+########################### Zoom (recherche_plot) ##############################################
+
+graphique = zoom(fig, ax, dictionnaire, pas, min(longueurs_onde), max(longueurs_onde))
+
+plt.show()
