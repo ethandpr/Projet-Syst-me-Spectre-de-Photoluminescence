@@ -35,7 +35,6 @@ if len(sys.argv) > 2:
     pas = int(sys.argv[2])
 else:
     pas = 10
-
 min_f = (min(longueurs_onde)//pas)*pas
 max_f = min_f + pas
 

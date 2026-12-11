@@ -1,5 +1,5 @@
 import matplotlib.pyplot as plt
-from matplotlib.widgets import TextBox
+from matplotlib.widgets import TextBox, Button
 
 def zoom(fig, ax, dictionnaire, pas, nm_min_fichier, nm_max_fichier):
     
@@ -40,28 +40,39 @@ def zoom(fig, ax, dictionnaire, pas, nm_min_fichier, nm_max_fichier):
             return
 
         nm_demandes, int_demandes = extraire(x, y)
-        if not nm_demandes:                                     # Cas où la plage de données n'existe pas
+        if not nm_demandes:                                      # Cas où la plage de données n'existe pas
             ax.set_title("Aucune donnée dans cette plage")
             fig.canvas.draw_idle()
             return
 
 ####################################### Paramètres d'affichage de la courbe #######################################
 
-        marge = 0.05 * (max(int_demandes) - min(int_demandes) or 1) # Marge de 5% de la hauteur de la courbe 
+        marge = 0.05 * (max(int_demandes) - min(int_demandes) or 1)        # Marge de 5 % de la hauteur de la courbe
         ax.set_xlim(x, y)
-        ax.set_ylim(min(int_demandes) - marge, max(int_demandes) + marge) #Affiche en ordonnée jusqu'au max de la courbe + marge
+        ax.set_ylim(min(int_demandes) - marge, max(int_demandes) + marge)  # Affiche en ordonnée jusqu'au max de la courbe + marge
         ax.set_title(f"Zoom : {x} à {y} nm")
         fig.canvas.draw_idle()
 
+################################ Bouton réinitialisation #########################################
+
+    def reinitialiser(_):                                        # Pour revenir au graphe d'origine
+        box_min.set_val(f"{nm_min_fichier}")
+        box_max.set_val(f"{nm_max_fichier}")
+        appliquer()
+
 ###################################### Création des cases interactives ##############################################
 
-    ax_min = fig.add_axes([0.30, 0.08, 0.1, 0.06])          #Taille et position des cases interactives
+    ax_min = fig.add_axes([0.30, 0.08, 0.1, 0.06])               # Taille et position des cases interactives
     ax_max = fig.add_axes([0.65, 0.08, 0.1, 0.06])
-    
+
     box_min = TextBox(ax_min, "Min (nm) ", initial=f"{nm_min_fichier}")
     box_max = TextBox(ax_max, "Max (nm) ", initial=f"{nm_max_fichier}")
 
-    box_min.on_submit(appliquer)                      #Appelle la fonction appliquer quand on appuie sur Entrée
+    ax_reset = fig.add_axes([0.82, 0.08, 0.1, 0.06])             # Bouton reset
+    bouton_reset = Button(ax_reset, "Reset")
+    bouton_reset.on_clicked(reinitialiser)
+
+    box_min.on_submit(appliquer)                                 # Appelle appliquer quand on appuie sur Entrée
     box_max.on_submit(appliquer)
 
-    return box_min, box_max
+    return box_min, box_max, bouton_reset
