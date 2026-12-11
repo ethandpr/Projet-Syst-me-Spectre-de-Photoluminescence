@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import os, re, sys
 import matplotlib.pyplot as plt
 from recherche_plot import zoom
@@ -26,12 +27,15 @@ for ligne in fichier :
     longueurs_onde.append(float(colonnes[0]))
     intensites.append(float(colonnes[1]))
 
+if not longueurs_onde:
+        sys.exit("Erreur : aucune donnée numérique exploitable dans le fichier.")
 ########################### Création du dictionnaire ###########################################
 
 if len(sys.argv) > 2:
     pas = int(sys.argv[2])
 else:
     pas = 10
+
 min_f = (min(longueurs_onde)//pas)*pas
 max_f = min_f + pas
 
