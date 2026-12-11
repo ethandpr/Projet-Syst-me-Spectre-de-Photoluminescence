@@ -2,7 +2,8 @@ Ce programme sert à extraire les données d'un fichier à deux colonnes contena
 Il range les données dans des fenêtres de longueurs d'onde avec un pas par défaut de 10, modifiable en argument. Il trace le spectre
 sur toute la plage de données et permet de zoomer de manière interactive sur la fenêtre souhaitée, grâce à des cases situées sous le
 graphique. Il calcule aussi, pour chaque fenêtre, le nombre d'intensités, le maximum, le minimum et la moyenne.
-Pour utiliser le zoom taper un min et un max dans les cases, appuyer sur Entrée, et recommencer autant de fois que voulu.
+Pour utiliser le zoom taper un min et un max dans les cases, appuyer sur Entrée, et recommencer autant de fois que voulu. Vous
+pouvez revenir à la courbe initiale en appuyant sur le bouton reset.
 
 Prérequis
 - Linux ou WSL (Windows Subsystem for Linux)
