@@ -1,4 +1,4 @@
-Ce programme sert à extraire les données d'un fichier à deux colonnes contenant un spectre (longueurs d'onde et intensités).
+Ce programme sert à extraire les données d'un fichier à deux colonnes séparées par une tabulation et contenant un spectre (longueurs d'onde et intensités). Les lignes vides, les commentaires et les lignes non numériques sont ignorés.
 Il range les données dans des fenêtres de longueurs d'onde avec un pas par défaut de 10, modifiable en argument. Il trace le spectre
 sur toute la plage de données et permet de zoomer de manière interactive sur la fenêtre souhaitée, grâce à des cases situées sous le
 graphique. Il calcule aussi, pour chaque fenêtre, le nombre d'intensités, le maximum, le minimum et la moyenne.
