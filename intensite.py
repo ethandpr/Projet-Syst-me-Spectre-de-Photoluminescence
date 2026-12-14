@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import os, re, sys
+import sys
 import matplotlib.pyplot as plt
 from recherche_plot import zoom
 
@@ -24,8 +24,8 @@ for ligne in fichier :
             print(f"Ligne ignorée (non numérique) : {ligne}")
             continue
     
-    longueurs_onde.append(float(colonnes[0]))
-    intensites.append(float(colonnes[1]))
+    longueurs_onde.append(nm)
+    intensites.append(inten)
 
 if not longueurs_onde:
         sys.exit("Erreur : aucune donnée numérique exploitable dans le fichier.")

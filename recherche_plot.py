@@ -1,4 +1,3 @@
-import matplotlib.pyplot as plt
 from matplotlib.widgets import TextBox, Button
 
 def zoom(fig, ax, dictionnaire, pas, nm_min_fichier, nm_max_fichier):
