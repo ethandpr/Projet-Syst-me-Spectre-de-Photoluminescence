@@ -21,10 +21,13 @@ que main.sh, ainsi que le fichier .txt (sauf si vous indiquez son chemin) dont v
 Pour exécuter main.sh depuis votre terminal, tapez :
 
 ./main.sh fichier.txt [pas]                    # Le pas doit être un nombre entier strictement positif.
+
 exemple : ./main.sh Spectre_photoluminescence.txt 30
 
 ou : bash main.sh fichier.txt [pas]
+
 exemple : bash main.sh Spectre_photoluminescence.txt 30
 
 Si le fichier .txt n'est pas dans le dossier courant, vous devez indiquer son chemin (exemple) :
+
 ./main.sh "/mnt/c/Users/Name/Downloads/fichier.txt" 10
