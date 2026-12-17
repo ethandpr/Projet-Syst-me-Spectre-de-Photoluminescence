@@ -19,7 +19,7 @@ ou cliquez sur **Reset** pour revenir à l'affichage initial.
 
 - **Linux** ou **WSL** (Windows Subsystem for Linux)
 - **Python 3**
-- **matplotlib** *(uniquement `os`, `re`, `sys` et `matplotlib` sont utilisés dans le projet)*
+- **matplotlib** *(uniquement `sys` et `matplotlib` sont utilisés dans le projet)*
 
 ---
 
