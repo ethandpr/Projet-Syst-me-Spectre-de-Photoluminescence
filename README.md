@@ -1,33 +1,62 @@
-Ce programme sert à extraire les données d'un fichier à deux colonnes séparées par une tabulation et contenant un spectre (longueurs d'onde et intensités). Les lignes vides, les commentaires et les lignes non numériques sont ignorés.
-Il range les données dans des fenêtres de longueurs d'onde avec un pas par défaut de 10, modifiable en argument. Il trace le spectre
-sur toute la plage de données et permet de zoomer de manière interactive sur la fenêtre souhaitée, grâce à des cases situées sous le
-graphique. Il calcule aussi, pour chaque fenêtre, le nombre d'intensités, le maximum, le minimum et la moyenne.
-Pour utiliser le zoom taper un min et un max dans les cases, appuyer sur Entrée, et recommencer autant de fois que voulu. Vous
-pouvez revenir à la courbe initiale en appuyant sur le bouton reset.
 
-Prérequis
-- Linux ou WSL (Windows Subsystem for Linux)
-- Python 3
-- matplotlib
+====================== ANALYSE DE SPECTRE DE PHOTOLUMINESCENCE : ==================================
 
-Fichiers
-- main.sh : vérifie les arguments et lance le programme
-- intensite.py : lecture du fichier, calculs, statistiques et tracé du spectre
-- recherche_plot.py : zoom avec deux champs Min / Max
+Ce projet permet d'extraire les mesures d'un spectre de photoluminescence (longueurs d'onde en nm et intensités) depuis un fichier texte à deux colonnes séparées par une tabulation, 
+de les indexer par fenêtres de longueurs d'onde, de calculer des statistiques descriptives par fenêtre et d'explorer visuellement le spectre de manière interactive.
 
-Pour lancer main.sh, assurez-vous que les deux scripts Python (intensite.py et recherche_plot.py) sont dans le même dossier
-que main.sh, ainsi que le fichier .txt (sauf si vous indiquez son chemin) dont vous extrairez les données.
+Les lignes vides, les lignes de commentaire et les lignes non numériques sont ignorées lors de la lecture. Les données sont regroupées dans des fenêtres de largeur fixe (pas par défaut : `10` nm, modifiable en argument), avec pour chaque fenêtre :
+- le nombre de mesures d'intensité,
+- la valeur minimale,
+- la valeur maximale,
+- la valeur moyenne.
 
-Pour exécuter main.sh depuis votre terminal, tapez :
+Le tracé affiche le spectre sur la plage de données et permet de cibler un intervalle de longueurs d'onde (`Min` et `Max`) de manière interactive : renseignez les bornes souhaitées, validez avec **Entrée**, 
+ou cliquez sur **Reset** pour revenir à l'affichage initial.
 
-./main.sh fichier.txt [pas]                    # Le pas doit être un nombre entier strictement positif.
+---
 
-exemple : ./main.sh Spectre_photoluminescence.txt 30
+================================  PRÉREQUIS :  ======================================
 
-ou : bash main.sh fichier.txt [pas]
+- **Linux** ou **WSL** (Windows Subsystem for Linux)
+- **Python 3**
+- **matplotlib** *(uniquement `os`, `re`, `sys` et `matplotlib` sont utilisés dans le projet)*
 
-exemple : bash main.sh Spectre_photoluminescence.txt 30
+---
 
-Si le fichier .txt n'est pas dans le dossier courant, vous devez indiquer son chemin (exemple) :
+=============================== STRUCTURE DU PROJET : ======================================
 
-./main.sh "/mnt/c/Users/Name/Downloads/fichier.txt" 10
+- `main.sh`           : Vérifie les arguments et lance le programme.
+- `intensite.py`      : Lecture du fichier, calculs, statistiques et tracé du spectre.
+- `recherche_plot.py` : filtre/affiche les intensités sur l'intervalle de longueurs d'onde demandé et met à jour le graphique via les champs `Min` / `Max` et le bouton `Reset`.
+
+Placez `main.sh`, `intensite.py` et `recherche_plot.py` dans un même répertoire. Le fichier `.txt` peut se trouver dans le même dossier ou ailleurs si vous précisez son chemin.
+
+---
+
+=============================== UTILISATION : ============================================
+
+
+Si nécessaire, rendez le script principal exécutable :
+
+===> Bash ;
+  
+  chmod +x main.sh
+
+---> Depuis votre terminal :
+
+./main.sh fichier.txt [pas]                            # le pas doit être un nombre entier strictement positif
+
+ou :
+
+bash main.sh fichier.txt [pas]
+
+--- 
+
+====================================== EXEMPLE DE LANCEMENT : =========================================
+
+
+./main.sh Spectre_photoluminescence.txt 30         # appelle le fichier "Spectre_photoluminescence.txt" et applique un pas de 30
+
+* Si le fichier .txt n'est pas dans le dossier courant, vous devez indiquer son chemin (exemple) :
+
+	./main.sh "/mnt/c/Users/Name/Downloads/fichier.txt" 10
