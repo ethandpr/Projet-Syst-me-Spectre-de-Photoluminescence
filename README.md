@@ -1,5 +1,5 @@
 
-========================= ANALYSE DE SPECTRE DE PHOTOLUMINESCENCE : ==============================
+============= ANALYSE DE SPECTRE DE PHOTOLUMINESCENCE : ================
 
 Ce projet permet d'extraire les mesures d'un spectre de photoluminescence (longueurs d'onde en nm et intensités) depuis un fichier texte à deux colonnes séparées par une tabulation, 
 de les indexer par fenêtres de longueurs d'onde, de calculer des statistiques descriptives par fenêtre et d'explorer visuellement le spectre de manière interactive.
@@ -15,7 +15,7 @@ ou cliquez sur **Reset** pour revenir à l'affichage initial.
 
 ---
 
-================================  PRÉREQUIS :  ======================================
+=================  PRÉREQUIS :  =======================
 
 - **Linux** ou **WSL** (Windows Subsystem for Linux)
 - **Python 3**
@@ -23,7 +23,7 @@ ou cliquez sur **Reset** pour revenir à l'affichage initial.
 
 ---
 
-=============================== STRUCTURE DU PROJET : ======================================
+===============  STRUCTURE DU PROJET : =====================
 
 - `main.sh`           : Vérifie les arguments et lance le programme.
 - `intensite.py`      : Lecture du fichier, calculs, statistiques et tracé du spectre.
@@ -33,7 +33,7 @@ Placez `main.sh`, `intensite.py` et `recherche_plot.py` dans un même répertoir
 
 ---
 
-=============================== UTILISATION : ==========================================
+=================== UTILISATION : ===================
 
 
 Si nécessaire, rendez le script principal exécutable :
@@ -52,7 +52,7 @@ bash main.sh fichier.txt [pas]
 
 --- 
 
-================================= EXEMPLE DE LANCEMENT : =================================
+================= EXEMPLE DE LANCEMENT : ==================
 
 
 ./main.sh Spectre_photoluminescence.txt 30         # appelle le fichier "Spectre_photoluminescence.txt" et applique un pas de 30
